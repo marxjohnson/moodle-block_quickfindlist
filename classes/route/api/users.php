@@ -128,7 +128,7 @@ class users {
         require_capability('block/quickfindlist:use', system::instance());
         $userfields = $block->config->userfields ?? get_string('userfieldsdefault', 'block_quickfindlist');
         $baseurl = $block->config->url ?? new url('/user/view.php', ['course' => $course->id]);
-        $users = self::search_users($roleid, $course->id, $userfields, $params['search']);
+        $users = self::search_users($roleid, isset($course->id) ? (int)$course->id : SITEID, $userfields, $params['search']);
         $results = new results($users, new url($baseurl), $roleid);
         $payload = $results->export_for_template($block->page->get_renderer('core'));
 
