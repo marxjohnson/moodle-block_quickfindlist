@@ -38,10 +38,10 @@ trait user_search {
         global $DB;
         $users = [];
         if (!empty($search)) {
-            $params = ["%$search%"];
-            $select = 'SELECT id, firstname, lastname, username ';
+            $params = ["%$search%", "%$search%"];
+            $select = 'SELECT id, firstname, lastname, username, idnumber ';
             $from = 'FROM {user} u ';
-            $where = "WHERE deleted = 0 AND CONCAT(firstname, ' ', lastname) LIKE ? ";
+            $where = "WHERE deleted = 0 AND (CONCAT(firstname, ' ', lastname) LIKE ? OR u.idnumber LIKE ?) ";
             if ($roleid != -1) {
                 $params[] = $roleid;
                 $subselect = 'SELECT COUNT(*) ';
@@ -64,6 +64,9 @@ trait user_search {
                         $userfields);
                     $userstring = str_replace('[[lastname]]',
                         $person->lastname,
+                        $userstring);
+                    $userstring = str_replace('[[idnumber]]',
+                        $person->idnumber,
                         $userstring);
                     $userstring = str_replace('[[username]]',
                         $person->username,

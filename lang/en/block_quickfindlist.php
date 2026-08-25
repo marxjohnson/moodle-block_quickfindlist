@@ -38,5 +38,5 @@ $string['quickfindlist:use']         = 'Use Quickfind List';
 $string['role']         = 'Role for listed people to have';
 $string['search'] = 'Search {$a}';
 $string['url']         = 'Page to link to (the person\'s id will be appended to the end).<br />Leave blank for default profile';
-$string['userfields']         = 'User data to display/search,<br />You can use the following placeholders:<ul><li>[[firstname]]</li><li>[[lastname]]</li><li>[[username]]</li></ul>';
+$string['userfields']         = 'User data to display/search,<br />You can use the following placeholders:<ul><li>[[firstname]]</li><li>[[lastname]]</li><li>[[username]]</li><li>[[idnumber]]</li></ul>';
 $string['userfieldsdefault']         = '[[firstname]] [[lastname]]';
